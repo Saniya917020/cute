@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Mirror 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(to top, #0f172a, #1e1b4b, #312e81);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 🌙 Stars */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  opacity: 0.8;
+  animation: twinkle 2s infinite;
+}
+@keyframes twinkle {
+  0%,100% {opacity: 0.2;}
+  50% {opacity: 1;}
+}
+
+/* 🌕 Moon */
+.moon {
+  position: absolute;
+  top: 50px;
+  right: 50px;
+  width: 80px;
+  height: 80px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 40px #fff;
+}
+
+/* ✨ Card */
+.card {
+  backdrop-filter: blur(25px);
+  background: rgba(255,255,255,0.08);
+  border-radius: 30px;
+  padding: 40px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+  color: #ff9ecb;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* 💌 Letter */
+.letter {
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.1);
+  cursor: pointer;
+}
+
+/* 📸 Slideshow */
+#slideshow {
+  width: 100%;
+  border-radius: 20px;
+  margin-top: 10px;
+}
+
+/* Buttons */
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: #ff4d88;
+  color: white;
+}
+
+/* 🎁 Hidden */
+#surprise {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  opacity: 0.3;
+}
+
+/* Timeline */
+.timeline {
+  font-size: 13px;
+  margin-top: 15px;
+  text-align: left;
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<!-- 💖 PAGE -->
+<div class="card" id="page1">
+
+<h1>Mirror 💭</h1>
+
+<p id="text"></p>
+
+<img id="slideshow" src="photo1.jpg">
+
+<div class="letter" onclick="openLetter()">💌 Open Letter</div>
+
+<button id="yesBtn">I love you 💖</button>
+
+<div class="timeline">
+💞 Our little timeline:<br>
+• The day we met ✨<br>
+• Late night talks 🌙<br>
+• Every little moment with you ❤️
+</div>
+
+</div>
+
+<!-- 💌 LETTER PAGE -->
+<div class="card" id="letterPage" style="display:none;">
+<h1>Aaina ❤️</h1>
+<p>
+Thank you for everything, you're the reason for all the happiness in my life.  
+
+I love you today, forever and always. 💞  
+
+PS: You have beautiful eyes 👀✨
+</p>
+</div>
+
+<!-- 🎁 Hidden Surprise -->
+<button id="surprise" onclick="alert('I love you more than you know 💖')">🎁</button>
+
+<!-- 🎵 Music -->
+<audio id="bgMusic" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// 🌌 Stars
+for(let i=0;i<100;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  document.body.appendChild(s);
+}
+
+// 💌 Typing
+const message = `Hey Mirror… 💭
+
+Thank you for everything,
+you're the reason for all the happiness in my life.
+
+I love you today,
+forever and always ❤️`;
+
+let i=0;
+function type(){
+ if(i<message.length){
+  document.getElementById("text").innerHTML+=message[i];
+  i++;
+  setTimeout(type,30);
+ }
+}
+type();
+
+// 📸 Slideshow
+const imgs=["photo1.jpg","photo2.jpg","photo3.jpg"];
+let idx=0;
+setInterval(()=>{
+ idx=(idx+1)%imgs.length;
+ document.getElementById("slideshow").src=imgs[idx];
+},2000);
+
+// 💌 Open letter
+function openLetter(){
+ document.getElementById("page1").style.display="none";
+ document.getElementById("letterPage").style.display="block";
+ document.getElementById("bgMusic").play();
+}
+
+</script>
+
+</body>
+</html>
